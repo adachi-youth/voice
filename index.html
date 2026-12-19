@@ -49,21 +49,22 @@ header{position:relative}.tw{position:absolute;top:34px;left:9%;font-size:24px;a
 header div{padding:30px 16px 0}
 header b{display:inline-block;background:#fff;border-radius:99px;padding:6px 20px;font-size:16px}
 h1{font-size:clamp(32px,8.4vw,48px);line-height:1.2;font-weight:900;margin:14px 0 10px}
-header svg{display:block;width:100%;height:clamp(170px,34vw,280px);margin-top:-6px}
+header svg{display:block;width:100%;height:min(32.5vw,300px);margin-top:4px;overflow:visible}
+@media(min-width:920px){.train{animation:ridew 24s linear infinite}}@keyframes ridew{from{transform:translateX(-1300px)}90%,100%{transform:translateX(2100px)}}
 </style>
 <header><span class="tw" aria-hidden="true">✨</span><span class="tw" aria-hidden="true">🌈</span>
 <div><b>アダチミライボイス</b><h1>足立区から<br>希望の声を集めよう</h1>
 <p>物価、家賃、学費、将来のこと。<br>同世代のリアルなひとことを、足立のまちでつなぐ場所です。</p><p id="cheer">あなたのひとことが、誰かの一歩になる 🌱</p></div>
-<svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMax slice" role="img" aria-label="朝日がのぼる荒川と橋、土手に咲くチューリップ">
+<svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMax meet" role="img" aria-label="朝日がのぼる荒川と橋、土手に咲くチューリップ">
 <defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffc56b"/><stop offset="1" stop-color="#4fa3b5"/></linearGradient></defs>
 <circle cx="400" cy="138" r="92" fill="#ffe9b5"/><circle cx="400" cy="138" r="62" fill="#fb8a2e"/>
-<path d="M0 140V112h40V92h34v20h30V78h44v34h36v-16h50v44zM560 140v-30h38V84h40v26h30V70h36v40h30V94h66v46z" fill="#e9a65a"/>
-<rect y="138" width="800" height="110" fill="url(#w)"/>
+<path id="town" d="M0 140V112h40V92h34v20h30V78h44v34h36v-16h50v44zM560 140v-30h38V84h40v26h30V70h36v40h30V94h66v46z" fill="#e9a65a"/><use href="#town" x="-1520"/><use href="#town" x="-760"/><use href="#town" x="760"/><use href="#town" x="1520"/>
+<rect x="-1700" y="138" width="4200" height="110" fill="url(#w)"/>
 <path d="M352 152h96M336 166h128M360 180h80" stroke="#fff0c9" stroke-width="5" stroke-linecap="round"/>
-<g class="train"><path d="M0 108h74v25H0zM78 108h74v25H78zM156 108h62q12 4 12 25h-74z" fill="#fff"/><path d="M0 125h74v4H0zM78 125h74v4H78zM156 125h73v4h-73z" fill="#e11d48"/><path d="M8 113h14v8H8zM29 113h14v8H29zM50 113h14v8H50zM86 113h14v8H86zM107 113h14v8h-14zM128 113h14v8h-14zM164 113h14v8h-14zM185 113h14v8h-14z" fill="#3b82a0"/></g><g fill="none" stroke="#a63a12" stroke-width="7"><path d="M-10 136H810"/><path d="M20 134Q130 40 240 134M240 134Q400 16 560 134M560 134Q670 40 780 134"/></g>
+<g class="train"><path d="M0 108h74v25H0zM78 108h74v25H78zM156 108h62q12 4 12 25h-74z" fill="#fff"/><path d="M0 125h74v4H0zM78 125h74v4H78zM156 125h73v4h-73z" fill="#e11d48"/><path d="M8 113h14v8H8zM29 113h14v8H29zM50 113h14v8H50zM86 113h14v8H86zM107 113h14v8h-14zM128 113h14v8h-14zM164 113h14v8h-14zM185 113h14v8h-14z" fill="#3b82a0"/></g><g id="bridge"><g fill="none" stroke="#a63a12" stroke-width="7"><path d="M20 136H780"/><path d="M20 134Q130 40 240 134M240 134Q400 16 560 134M560 134Q670 40 780 134"/></g>
 <path d="M75 94v40M130 87v47M185 94v40M300 98v36M350 80v54M400 75v59M450 80v54M500 98v36M615 94v40M670 87v47M725 94v40" stroke="#a63a12" stroke-width="3"/>
-<path d="M232 136h16v44h-16zM552 136h16v44h-16zM12 136h16v44H12zM772 136h16v44h-16z" fill="#7c2d12"/>
-<path d="M0 206Q200 176 420 208T800 196V260H0z" fill="#6f9f3c"/><path d="M0 232Q240 204 460 232T800 224V260H0z" fill="#4d7d2c"/>
+<path d="M232 136h16v44h-16zM552 136h16v44h-16zM12 136h16v44H12zM772 136h16v44h-16z" fill="#7c2d12"/></g><use href="#bridge" x="-1520"/><use href="#bridge" x="-760"/><use href="#bridge" x="760"/><use href="#bridge" x="1520"/>
+<path d="M-1700 206Q-1490 180 -1280 206T-860 206T-440 206T-20 206T400 206T820 206T1240 206T1660 206T2080 206T2500 206T2920 206V300H-1700z" fill="#6f9f3c"/><path d="M-1700 232Q-1450 208 -1200 232T-700 232T-200 232T300 232T800 232T1300 232T1800 232T2300 232T2800 232V300H-1700z" fill="#4d7d2c"/>
 <g id="tulips"></g></svg>
 </header>
 <main>
@@ -122,7 +123,7 @@ const $=i=>document.getElementById(i),DAY=864e5,esc=s=>String(s??"").replace(/[&
 const qs=new URLSearchParams(location.search),from=(qs.get("from")||"").slice(0,30),setupOK=!!(CONFIG.API_URL&&CONFIG.OPERATOR);
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 let ready=false,V=[],mine=read("adachi-react")||{},draft=null,theme=THEMES[0],pickId=null,busy=false;
-$("tulips").innerHTML=[40,95,150,210,590,650,705,760].map((x,i)=>{const y=214+i%3*9,c=["#e11d48","#fff3c4","#f97316"][i%3];return`<g class="tulip" style="animation-delay:-${i*.7}s"><path d="M${x} ${y}v40M${x} ${y+30}q-14-4-16-20M${x} ${y+30}q14-4 16-20" stroke="#2f5a1c" stroke-width="5" fill="none"/><path d="M${x-13} ${y-20}l7 8 6-12 6 12 7-8v14q-2 12-13 12t-13-12z" fill="${c}"/></g>`}).join("");
+$("tulips").innerHTML=[-1520,-760,0,760,1520].flatMap(o=>[40,95,150,210,590,650,705,760].filter(x=>x<760).map(x=>x+o)).map((x,i)=>{const y=214+i%3*9,c=["#e11d48","#fff3c4","#f97316"][i%3];return`<g class="tulip" style="animation-delay:-${i*.7}s"><path d="M${x} ${y}v40M${x} ${y+30}q-14-4-16-20M${x} ${y+30}q14-4 16-20" stroke="#2f5a1c" stroke-width="5" fill="none"/><path d="M${x-13} ${y-20}l7 8 6-12 6 12 7-8v14q-2 12-13 12t-13-12z" fill="${c}"/></g>`}).join("");
 const opts=a=>a.map(x=>`<option>${x}</option>`).join(""),names=AREAS.map(a=>a[0]);
 $("area").innerHTML=opts(names);$("fa").innerHTML='<option value="">すべてのエリア</option>'+opts(names);$("ft").innerHTML='<option value="">すべてのテーマ</option>'+opts(THEMES);
 $("themes").innerHTML=THEMES.map(t=>`<button type="button" data-t="${t}">${t}</button>`).join("");

@@ -126,7 +126,7 @@ const N=AREAS.length-2,THEMES=["物価・暮らし","家賃・バイト","学費
 const $=i=>document.getElementById(i),DAY=864e5,esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const qs=new URLSearchParams(location.search),from=(qs.get("from")||"").slice(0,30),setupOK=!!(CONFIG.API_URL&&CONFIG.OPERATOR);
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
-let ready=false,V=[],mine=read("adachi-react")||{},draft=null,theme=THEMES[0],pickId=null,busy=false;
+let ready=false,V=[],mine=read("adachi-react")||{},draft=null,own=[],theme=THEMES[0],pickId=null,busy=false;
 $("tulips").innerHTML=[-1520,-760,0,760,1520].flatMap(o=>[40,95,150,210,590,650,705,760].filter(x=>x<760).map(x=>x+o)).map((x,i)=>{const y=214+i%3*9,c=["#e11d48","#fff3c4","#f97316"][i%3];return`<g class="tulip" style="animation-delay:-${i*.7}s"><path d="M${x} ${y}v40M${x} ${y+30}q-14-4-16-20M${x} ${y+30}q14-4 16-20" stroke="#2f5a1c" stroke-width="5" fill="none"/><path d="M${x-13} ${y-20}l7 8 6-12 6 12 7-8v14q-2 12-13 12t-13-12z" fill="${c}"/></g>`}).join("");
 const opts=a=>a.map(x=>`<option>${x}</option>`).join(""),names=AREAS.map(a=>a[0]),GROUPS=[["主要な地域",names.slice(0,MAJOR)],["そのほかの地域",names.slice(MAJOR)]],areaOpts=GROUPS.map(([g,a])=>`<optgroup label="${g}">${opts(a)}</optgroup>`).join("");
 $("area").innerHTML=areaOpts;$("fa").innerHTML='<option value="">すべてのエリア</option>'+areaOpts;$("ft").innerHTML='<option value="">すべてのテーマ</option>'+opts(THEMES);
@@ -191,12 +191,12 @@ $("f").onsubmit=async e=>{e.preventDefault();const text=$("text").value.trim();i
  if(draft?.key!==key)draft={key,id:"v"+Date.now().toString(36)+Math.random().toString(36).slice(2,10)};
  $("send").disabled=true;$("send").textContent="届けています…";
  const first=!V.some(v=>v.area===body.area)&&names.indexOf(body.area)<N;$("care").hidden=true;
- try{const j=await post({...body,id:draft.id});draft=null;$("text").value="";form();
+ try{const id=draft.id,j=await post({...body,id});draft=null;$("text").value="";form();
   if(j.held){$("care").hidden=false;toast("声を受け取りました")}
-  else{pop(first?{particleCount:220,spread:110,origin:{y:.3}}:{particleCount:90,spread:70,origin:{y:.3}});toast(first?`✨ 新しいエリアに光が灯った！（${body.area}）`:"声が届いたよ。ありがとう！");load()}}
+  else{pop(first?{particleCount:220,spread:110,origin:{y:.3}}:{particleCount:90,spread:70,origin:{y:.3}});toast(first?`✨ 新しいエリアに光が灯った！（${body.area}）`:"声が届いたよ。ありがとう！");own.push({id,at:Date.now(),area:body.area,theme:body.theme,nick:body.nick,text:body.text,r:[0,0,0]});merge(V);load()}}
  catch(x){toast(REASON[x.message]||"届けられませんでした。少し待って、もう一度押してください。")}
  $("send").disabled=false;$("send").textContent="この声を届ける ✨"};
-async function call(o){const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);try{const j=await(await fetch(CONFIG.API_URL,{...o,signal:c.signal})).json();if(!j.ok)throw Error(j.error);return j}finally{clearTimeout(t)}}
+async function call(o){const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);try{const j=await(await fetch(CONFIG.API_URL,{cache:"no-store",...o,signal:c.signal})).json();if(!j.ok)throw Error(j.error);return j}finally{clearTimeout(t)}}
 const post=b=>call({method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b)});
 $("voices").onclick=async e=>{const r=e.target.closest("[data-r]");if(!r||busy)return;
  const key=r.dataset.r,i=key.lastIndexOf("_"),id=key.slice(0,i),kind=+key.slice(i+1),v=V.find(x=>x.id===id),on=!mine[key];if(!v)return;busy=true;
@@ -206,7 +206,9 @@ $("voices").onclick=async e=>{const r=e.target.closest("[data-r]");if(!r||busy)r
  try{await post({action:"react",id,kind,on})}catch{set(!on);toast("共感を保存できませんでした。")}busy=false};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("sum").textContent);toast("まとめをコピーしました 📋")}catch{getSelection().selectAllChildren($("sum"));$("copy").textContent="選択しました。長押しでコピーしてください"}setTimeout(()=>$("copy").textContent="まとめをコピー",2500)};
 $("op").textContent=CONFIG.OPERATOR+(CONFIG.CONTACT?`（連絡先：${CONFIG.CONTACT}）`:"");if(names.includes(qs.get("area")))$("area").value=qs.get("area");
-async function load(){if(busy)return;try{const j=await call({});if(busy)return;ready=true;note("");V=j.voices;draw()}catch{if(!ready){ready=true;draw();ready=false;note("声を読み込めませんでした。30秒ごとに自動で試します。")}}}
+// 自分が今送った声は、サーバーの一覧に載るまで（最長90秒）手元の分を表示しておく
+const merge=list=>{own=own.filter(v=>Date.now()-v.at<9e4&&!list.some(x=>x.id===v.id));V=[...own].reverse().concat(list);draw()};
+async function load(){if(busy)return;try{const j=await call({});if(busy)return;ready=true;note("");merge(j.voices)}catch{if(!ready){ready=true;draw();ready=false;note("声を読み込めませんでした。30秒ごとに自動で試します。")}}}
 form();draw();
 if(setupOK){load();setInterval(()=>{if(!document.hidden)load()},30000)}else{ready=true;draw();note("このページは準備中です。運営者名と受け取り先URLを設定すると、投稿できるようになります。")}
 }

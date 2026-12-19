@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アダチミライボイス</title>
+<meta name="description" content="物価、家賃、学費、将来のこと。足立区のリアルなひとことを集めています。">
+<meta property="og:title" content="アダチミライボイス"><meta property="og:description" content="足立区から、希望の声を集めよう。ひとことでOK。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌷%3C/text%3E%3C/svg%3E">
+<script>
+/* ▼▼▼ 公開前にここを書きかえる ▼▼▼ */
+const CONFIG={
+  API_URL:"https://script.google.com/macros/s/AKfycbyBgXYeMB1HbQwju-7jCcf8dqIh3_RQZUHxh_MRalpnsEhFjC1V1ur0rYBkxZg9Jp8/exec",     // Apps Scriptの「ウェブアプリのURL」（https://script.google.com/macros/s/……/exec）
+  OPERATOR:"足立学生部", // 運営者名
+  DELIVER_TO:"なし", // 声の届け先（届ける先が決まったら必ず書きかえる）
+  CONTACT:""      // 連絡先（削除の依頼などを受けるメールやフォーム）
+};
+/* ▲▲▲ ここまで ▲▲▲ */
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6e6,#1f1710);--card:light-dark(#fff,#2b2118);--ink:light-dark(#2a211a,#fbf0df);--sub:light-dark(#6d5f52,#cbb9a3);--line:light-dark(#fbe08a,#5c4522);--field:light-dark(#fffbea,#352819);--acc:light-dark(#b45309,#fbbf24);--lit1:light-dark(#fef3c7,#6b4510);--lit2:light-dark(#fde68a,#8a5a10);--off:light-dark(#f8f7f5,#251d16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.65 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+main{max-width:680px;margin:auto;padding:0 16px 40px;display:grid;gap:18px}
+section{background:var(--card);border-radius:22px;padding:22px 18px;box-shadow:0 6px 22px #b4530914}
+h2{font-size:21px;line-height:1.3;margin:0 0 6px}p{margin:0}.s{color:var(--sub);font-size:14px}
+button,select,input,textarea{font:inherit;color:inherit}
+select,input,textarea{width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--field)}
+button{min-height:44px;cursor:pointer;border:2px solid var(--line);border-radius:99px;background:var(--card);padding:6px 16px;font-weight:700}
+button[aria-pressed=true]{background:#c2410c;border-color:#c2410c;color:#fff}
+button.go{width:100%;min-height:54px;border:0;background:#c2410c;color:#fff;font-size:17px}button:disabled{opacity:.55}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}[hidden]{display:none!important}
+@keyframes twinkle{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.2) rotate(20deg)}}
+@keyframes shine{to{background-position:-200% 0}}@keyframes glow{0%,100%{opacity:.15}50%{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.97)}}@keyframes plus{0%{opacity:0;transform:translateY(8px)}15%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-12px)}}
+@keyframes roll{50%{transform:rotate(180deg) scale(1.4)}100%{transform:rotate(360deg)}}@keyframes bump{40%{transform:scale(1.25)}}
+@keyframes ride{from{transform:translateX(-260px)}45%,100%{transform:translateX(900px)}}@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+button{transition:transform .15s}button:active{transform:scale(.96)}.bump{animation:bump .45s}
+#toast{position:fixed;z-index:9;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:max-content;max-width:90vw;padding:12px 22px;border-radius:26px;background:#2a211a;color:#fff;font-weight:700;text-align:center;opacity:0;visibility:hidden;transform:translate(-50%,90px);transition:transform .4s cubic-bezier(.2,.9,.3,1.3),opacity .3s,visibility .3s}#toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#ffd98a;color:#3a2410;text-align:center;overflow:hidden}
+header{position:relative}.tw{position:absolute;top:34px;left:9%;font-size:24px;animation:twinkle 2.4s ease-in-out infinite}.tw+.tw{left:auto;right:9%;top:60px;animation-delay:.7s}#cheer{font-weight:700;color:#9a3412;margin-top:10px;transition:opacity .5s}
+.train{animation:ride 14s linear infinite}.tulip{transform-box:fill-box;transform-origin:50% 100%;animation:sway 2.6s ease-in-out infinite alternate}
+header div{padding:30px 16px 0}
+header b{display:inline-block;background:#fff;border-radius:99px;padding:6px 20px;font-size:16px}
+h1{font-size:clamp(32px,8.4vw,48px);line-height:1.2;font-weight:900;margin:14px 0 10px}
+header svg{display:block;width:100%;height:clamp(170px,34vw,280px);margin-top:-6px}
+</style>
+<header><span class="tw" aria-hidden="true">✨</span><span class="tw" aria-hidden="true">🌈</span>
+<div><b>アダチミライボイス</b><h1>足立区から<br>希望の声を集めよう</h1>
+<p>物価、家賃、学費、将来のこと。<br>同世代のリアルなひとことを、足立のまちでつなぐ場所です。</p><p id="cheer">あなたのひとことが、誰かの一歩になる 🌱</p></div>
+<svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMax slice" role="img" aria-label="朝日がのぼる荒川と橋、土手に咲くチューリップ">
+<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffc56b"/><stop offset="1" stop-color="#4fa3b5"/></linearGradient></defs>
+<circle cx="400" cy="138" r="92" fill="#ffe9b5"/><circle cx="400" cy="138" r="62" fill="#fb8a2e"/>
+<path d="M0 140V112h40V92h34v20h30V78h44v34h36v-16h50v44zM560 140v-30h38V84h40v26h30V70h36v40h30V94h66v46z" fill="#e9a65a"/>
+<rect y="138" width="800" height="80" fill="url(#w)"/>
+<path d="M352 152h96M336 166h128M360 180h80" stroke="#fff0c9" stroke-width="5" stroke-linecap="round"/>
+<g class="train"><path d="M0 108h74v25H0zM78 108h74v25H78zM156 108h62q12 4 12 25h-74z" fill="#fff"/><path d="M0 125h74v4H0zM78 125h74v4H78zM156 125h73v4h-73z" fill="#e11d48"/><path d="M8 113h14v8H8zM29 113h14v8H29zM50 113h14v8H50zM86 113h14v8H86zM107 113h14v8h-14zM128 113h14v8h-14zM164 113h14v8h-14zM185 113h14v8h-14z" fill="#3b82a0"/></g><g fill="none" stroke="#a63a12" stroke-width="7"><path d="M-10 136H810"/><path d="M20 134Q130 40 240 134M240 134Q400 16 560 134M560 134Q670 40 780 134"/></g>
+<path d="M75 94v40M130 87v47M185 94v40M300 98v36M350 80v54M400 75v59M450 80v54M500 98v36M615 94v40M670 87v47M725 94v40" stroke="#a63a12" stroke-width="3"/>
+<path d="M232 136h16v44h-16zM552 136h16v44h-16zM12 136h16v44H12zM772 136h16v44h-16z" fill="#7c2d12"/>
+<path d="M0 206Q200 176 420 208T800 196V260H0z" fill="#6f9f3c"/><path d="M0 232Q240 204 460 232T800 224V260H0z" fill="#4d7d2c"/>
+<g id="tulips"></g></svg>
+</header>
+<main>
+<style>
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;margin-top:18px}
+.st b{display:block;font-size:34px;line-height:1.1;font-weight:900;color:var(--acc)}.st small{font-size:13px;color:var(--sub)}
+.bar{height:14px;border-radius:9px;background:var(--field);border:1px solid var(--line);overflow:hidden;margin:16px 0 6px}.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#f59e0b,#f97316,#fcd34d,#f59e0b) 0 0/200% 100%;animation:shine 3s linear infinite;transition:width 1s cubic-bezier(.2,.9,.3,1.2)}
+#note{border:2px solid #f97316;font-size:15px}
+</style>
+<section class="sum" style="margin-top:18px"><div class="st" style="margin:0"><span><b id="nAll">0</b><small>集まった声</small></span><span><b><span id="nLit">0</span><small> / 19</small></b><small>光ったエリア</small></span><span><b id="nNew">0</b><small>直近2週間</small></span></div>
+<div class="bar"><i id="fill"></i></div><p class="s" id="rest" style="text-align:center">読み込み中…</p></section>
+<section id="note" role="status" hidden></section>
+
+<style>
+form label,form .l{display:block;font-weight:700;margin:16px 0 6px}.chips{display:flex;flex-wrap:wrap;gap:8px}
+form .go{margin-top:14px}#cnt{text-align:right}
+</style>
+<section><h2>📣 声を届ける</h2><p class="s">ひとことでOK。ニックネームは空欄なら「匿名」になります。<br>個人への誹謗中傷や揶揄、本名・住所・電話番号などの個人情報は書かないでください。<br><b>届いた声は、運営者が確認してからページに載ります。</b></p>
+<p class="s" id="who" style="margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--field);overflow-wrap:anywhere"></p>
+<form id="f"><label for="area">エリア</label><select id="area"></select><p class="s" id="towns" style="margin-top:6px"></p>
+<span class="l" id="tl">ワンテーマ</span><div class="chips" id="themes" role="group" aria-labelledby="tl"></div>
+<label for="nick">ニックネーム（任意）</label><input id="nick" maxlength="20" placeholder="匿名" autocomplete="off">
+<label for="text">ひとこと</label><textarea id="text" rows="4" maxlength="140" placeholder="例：朝の日暮里・舎人ライナー、もう少し空いてたらうれしい…"></textarea><p class="s" id="cnt">0 / 140</p>
+<button class="go" id="send">この声を届ける ✨</button></form></section>
+
+<section><h2>🌟 今日のアダチボイス</h2><p class="s">みんなの声から、ランダムで1つピックアップ</p>
+<p id="pick" style="font-size:19px;font-weight:700;margin:16px 0 4px;overflow-wrap:anywhere;transition:opacity .2s"></p><p class="s" id="pickBy"></p><button id="again" style="margin-top:12px"><span id="dice" style="display:inline-block" aria-hidden="true">🎲</span> 別の声を見る</button></section>
+
+<style>
+#board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+#board button{border-radius:14px;min-height:68px;padding:6px 4px;font-size:14px;line-height:1.35;background:var(--off);border-color:light-dark(#e5e0da,#40342a)}
+#board small{display:block;font-size:13px;color:var(--sub)}
+#board .lit{background:linear-gradient(135deg,var(--lit1),var(--lit2));border-color:#f59e0b}#board .lit small{color:var(--ink)}#board button{position:relative}#board .lit::after{content:"";position:absolute;inset:-2px;border-radius:14px;box-shadow:0 0 20px #f59e0bcc;pointer-events:none;animation:glow 2.6s ease-in-out infinite}#board em{position:absolute;z-index:1;top:-10px;right:-4px;background:#c2410c;color:#fff;font:700 13px/1 inherit;font-style:normal;padding:5px 9px;border-radius:99px;animation:plus 2.4s forwards}#board .hot{border-color:#ea580c;border-width:3px}
+#board [aria-pressed=true]{outline:3px solid #c2410c;color:var(--ink)}
+</style>
+<section><h2>🌷 足立エリアボード</h2><p class="s">声が届いたエリアは光ります。タップすると、そのエリアの声だけ見られます。</p><div id="board"></div></section>
+
+<style>
+.fl{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:12px 0}
+article{border-top:1px solid var(--line);padding:16px 0}article.new{animation:rise .5s both}article p{margin:8px 0 10px;overflow-wrap:anywhere;white-space:pre-wrap}
+article span{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:1px 10px;margin-right:6px;background:var(--lit1)}article span+span{background:light-dark(#e0f2fe,#173f52)}
+#top article{background:var(--field);border:2px solid var(--line);border-radius:16px;padding:14px;margin:6px 0 14px}
+</style>
+<section id="voices"><h2>💬 みんなの声</h2><div class="fl"><select id="fa" aria-label="エリアで絞り込む"></select><select id="ft" aria-label="テーマで絞り込む"></select><select id="fp" aria-label="期間で絞り込む"><option value="0">すべての期間</option><option value="1">今日</option><option value="7">直近1週間</option><option value="14" selected>直近2週間</option></select></div>
+<div id="top"></div><div id="list"></div></section>
+
+<section><h2>📋 アダチミライボイス まとめ</h2><p class="s">そのままコピーして共有できます</p><pre id="sum" style="white-space:pre-wrap;font:inherit;font-size:15px;background:var(--field);border-radius:14px;padding:14px;margin:12px 0"></pre><button class="go" id="copy">まとめをコピー</button></section>
+<footer style="text-align:center;padding:14px"><b>アダチミライボイス</b><p class="s">みんなの声で、足立に光を灯そう</p><p class="s" id="op"></p></footer>
+</main>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+{
+const AREAS=[["北千住","千住、千住旭町、千住東、千住大川町、千住寿町、千住元町、千住柳町、日ノ出町、柳原、千住曙町、千住関屋町"],["千住大橋・千住西","千住仲町、千住河原町、千住橋戸町、千住緑町、千住宮元町、千住中居町、千住桜木、千住龍田町"],["小台・宮城","小台、宮城"],["鹿浜・新田","鹿浜、新田、加賀、皿沼、谷在家"],["江北","江北、堀之内、椿"],["本木・扇","本木東町、本木西町、本木南町、本木北町、扇、興野"],["西新井","西新井、西新井栄町、西新井本町"],["梅田・関原","梅田、関原"],["梅島・島根","梅島、島根、栗原"],["五反野・青井","足立、中央本町、弘道、青井"],["綾瀬","綾瀬、東綾瀬、西綾瀬"],["北綾瀬","谷中、加平、北加平町、辰沼"],["東和・大谷田","東和、中川、大谷田、佐野"],["六町","六町、一ツ家、平野、保塚町、西加平、南花畑"],["花畑・神明","花畑、神明、神明南、六木"],["保木間","保木間、東保木間、西保木間"],["竹の塚","竹の塚、西竹の塚、六月、東六月町"],["伊興","伊興、伊興本町、東伊興、西伊興、西伊興町"],["舎人・入谷","舎人、舎人公園、舎人町、入谷、入谷町、古千谷、古千谷本町"],["区外から通学・通勤","足立区に通っている人はこちら"],["その他","エリアを決めにくいときはこちら"]];
+const N=19,THEMES=["物価・暮らし","家賃・バイト","学費・大学生活","就活・将来","街・通学","その他"],KINDS=["わかる！","それな","応援"];
+const $=i=>document.getElementById(i),DAY=864e5,esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const qs=new URLSearchParams(location.search),from=(qs.get("from")||"").slice(0,30),setupOK=!!(CONFIG.API_URL&&CONFIG.OPERATOR);
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+let ready=false,V=[],mine=read("adachi-react")||{},draft=null,theme=THEMES[0],pickId=null,busy=false;
+$("tulips").innerHTML=[40,95,150,210,590,650,705,760].map((x,i)=>{const y=214+i%3*9,c=["#e11d48","#fff3c4","#f97316"][i%3];return`<g class="tulip" style="animation-delay:-${i*.7}s"><path d="M${x} ${y}v40M${x} ${y+30}q-14-4-16-20M${x} ${y+30}q14-4 16-20" stroke="#2f5a1c" stroke-width="5" fill="none"/><path d="M${x-13} ${y-20}l7 8 6-12 6 12 7-8v14q-2 12-13 12t-13-12z" fill="${c}"/></g>`}).join("");
+const opts=a=>a.map(x=>`<option>${x}</option>`).join(""),names=AREAS.map(a=>a[0]);
+$("area").innerHTML=opts(names);$("fa").innerHTML='<option value="">すべてのエリア</option>'+opts(names);$("ft").innerHTML='<option value="">すべてのテーマ</option>'+opts(THEMES);
+$("themes").innerHTML=THEMES.map(t=>`<button type="button" data-t="${t}">${t}</button>`).join("");
+$("board").innerHTML=names.map(n=>`<button data-a="${n}"></button>`).join("");
+const still=matchMedia("(prefers-reduced-motion:reduce)");
+const CHEERS=["あなたのひとことが、誰かの一歩になる 🌱","小さな声も、ちゃんと届く ✨","足立ぜんぶに光を灯そう ☀️","川のむこうの声とも、つながろう 🌉","今日のひとことを、明日の希望に 🌈"];
+let ci=0,tt,prev=null,rolling=false;const seen=new Set(),nums={};
+setInterval(()=>{$("cheer").style.opacity=0;setTimeout(()=>{$("cheer").textContent=CHEERS[ci=(ci+1)%CHEERS.length];$("cheer").style.opacity=1},500)},6000);
+const toast=t=>{$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),3400)};
+const pop=o=>window.confetti?.({colors:["#f59e0b","#f97316","#38bdf8","#e11d48"],disableForReducedMotion:true,...o});
+const bump=e=>{if(e){e.classList.remove("bump");void e.offsetWidth;e.classList.add("bump")}};
+const up=(id,to)=>{const from=nums[id]||0;if(from===to)return;nums[id]=to;const el=$(id);if(still.matches){el.textContent=to;return}const t0=performance.now(),f=t=>{if(nums[id]!==to)return;const p=Math.min(1,Math.max(0,(t-t0)/700));el.textContent=Math.round(from+(to-from)*p);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const NG=["死ね","しね","殺す","ころす","くたばれ","消えろ","きもい","うざい","ばか","馬鹿","あほ","ぶす","でぶ","老害","無能","頭悪い","頭が悪い"],hira=t=>t.normalize("NFKC").replace(/\s/g,"").replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)),ng=t=>NG.some(w=>hira(t).includes(w));
+const form=()=>{$("towns").textContent=AREAS.find(a=>a[0]===$("area").value)[1];$("cnt").textContent=$("text").value.length+" / 140";document.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===theme))};
+const count=(id,k)=>V.find(v=>v.id===id)?.r[k]||0;
+const ago=t=>{const m=Math.max(0,Math.floor((Date.now()-t)/6e4));return m<1?"たった今":m<60?m+"分前":m<1440?Math.floor(m/60)+"時間前":Math.floor(m/1440)+"日前"};
+const card=v=>`<article class="${seen.has(v.id)?"":"new"}"><span>${esc(v.area)}</span><span>${esc(v.theme)}</span><small class="s">${esc(v.nick||"匿名")}・${ago(+v.at)}</small><p>${esc(v.text)}</p><div class="chips">${KINDS.map((k,i)=>`<button data-r="${esc(v.id)}_${i}" aria-pressed="${!!mine[v.id+"_"+i]}">${k} ${count(v.id,i)}</button>`).join("")}</div></article>`;
+const by=k=>V.reduce((o,v)=>(o[v[k]]=(o[v[k]]||0)+1,o),{});
+const start=p=>p===1?new Date().setHours(0,0,0,0):p?Date.now()-p*DAY:0;
+function pick(next){if(!V.length){$("pick").textContent=ready?"まだ声がありません。最初のひとことを届けてみませんか？":"読み込み中…";$("pickBy").textContent="";$("again").hidden=true;return}
+ let v=V.find(x=>x.id===pickId);if(next||!v){const o=V.filter(x=>x.id!==pickId);v=(o.length?o:V)[Math.floor(Math.random()*(o.length||V.length))];pickId=v.id}
+ $("pick").textContent="「"+v.text+"」";$("pickBy").textContent=`${v.area}／${v.theme}　${v.nick||"匿名"}・${ago(+v.at)}`;$("again").hidden=V.length<2}
+function list(){const a=$("fa").value,t=$("ft").value,s=start(+$("fp").value);const L=V.filter(v=>(!a||v.area===a)&&(!t||v.theme===t)&&v.at>=s);
+ const sc=v=>count(v.id,0)+count(v.id,1)+count(v.id,2),best=[...L].sort((x,y)=>sc(y)-sc(x))[0];
+ $("top").innerHTML=best&&sc(best)?'<p class="s">⭐ 共感ハイライト</p>'+card(best):"";
+ $("list").innerHTML=L.map(card).join("")||`<p style="padding:18px 0">${!ready?"読み込み中…":V.length?"この条件の声はまだありません。期間やエリアを変えてみてください。":"まだ声がありません。"}</p>`;L.forEach(v=>seen.add(v.id));
+ document.querySelectorAll("[data-a]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===a))}
+function draw(){const A=by("area"),T=by("theme"),lit=names.slice(0,N).filter(n=>A[n]).length;
+ if(ready){up("nAll",V.length);up("nLit",lit);up("nNew",V.filter(v=>v.at>=start(14)).length);$("fill").style.width=lit/N*100+"%";$("rest").textContent=lit<N?`あと${N-lit}エリアでコンプリート！`:"🎉 全エリアに光が灯りました！"}
+ document.querySelectorAll("[data-a]").forEach(b=>{const c=A[b.dataset.a]||0;b.className=c>=10?"lit hot":c?"lit":"";if(b.dataset.c===String(c))return;b.dataset.c=c;const d=prev?c-(prev[b.dataset.a]||0):0;b.innerHTML=(d>0?`<em>+${d}</em>`:"")+b.dataset.a+`<small>${c?(c>=10?"🔥 ":"")+c+"件":"まだ0件"}</small>`});if(ready)prev=A;
+ $("sum").textContent=`【アダチミライボイス まとめ】\n集まった声：${V.length}件 ／ 光ったエリア：${lit}/${N}\n\n■ テーマ別\n${THEMES.map(t=>`・${t}：${T[t]||0}件`).join("\n")}\n\n■ エリア別\n${names.filter(n=>A[n]).sort((x,y)=>A[y]-A[x]).map(n=>`・${n}：${A[n]}件`).join("\n")||"・まだ声がありません"}`;
+ pick();list()}
+const note=t=>{$("note").textContent=t;$("note").hidden=!t};
+$("themes").onclick=e=>{const b=e.target.closest("[data-t]");if(b){theme=b.dataset.t;form()}};
+$("area").onchange=$("text").oninput=form;$("again").onclick=()=>{if(rolling)return;const d=$("dice");if(still.matches){pick(true);return}rolling=true;let n=0;$("pick").style.opacity=.3;d.style.animation="roll .28s linear infinite";const iv=setInterval(()=>{pick(true);d.textContent="⚀⚁⚂⚃⚄⚅"[Math.floor(Math.random()*6)];if(++n>9){clearInterval(iv);d.textContent="🎲";d.style.animation="";bump(d);$("pick").style.opacity=1;rolling=false}},90)};
+$("fa").onchange=$("ft").onchange=$("fp").onchange=list;
+$("board").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;const on=$("fa").value===b.dataset.a;$("fa").value=on?"":b.dataset.a;if(!on)$("fp").value="0";list();if(!on)$("voices").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
+$("f").onsubmit=async e=>{e.preventDefault();const text=$("text").value.trim();if(!text){toast("ひとことを入力してね ✏️");$("text").focus();return}if(ng(text)||ng($("nick").value)){toast("人を傷つける言葉が入っていると投稿できません 🙏");return}
+ if(!setupOK){toast("ただいま準備中です。まだ投稿できません。");return}
+ const body={action:"post",area:$("area").value,theme,nick:$("nick").value.trim(),text,from},key=JSON.stringify(body);
+ if(draft?.key!==key)draft={key,id:"v"+Date.now().toString(36)+Math.random().toString(36).slice(2,10)};
+ $("send").disabled=true;$("send").textContent="届けています…";
+ try{await post({...body,id:draft.id});draft=null;$("text").value="";form();pop({particleCount:150,spread:90,origin:{y:.3}});toast("声を受け取りました。確認後にページに載ります 🌷")}
+ catch{toast("届けられませんでした。少し待って、もう一度押してください。")}
+ $("send").disabled=false;$("send").textContent="この声を届ける ✨"};
+async function call(o){const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);try{const j=await(await fetch(CONFIG.API_URL,{...o,signal:c.signal})).json();if(!j.ok)throw Error(j.error);return j}finally{clearTimeout(t)}}
+const post=b=>call({method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b)});
+$("voices").onclick=async e=>{const r=e.target.closest("[data-r]");if(!r||busy)return;
+ const key=r.dataset.r,i=key.lastIndexOf("_"),id=key.slice(0,i),kind=+key.slice(i+1),v=V.find(x=>x.id===id),on=!mine[key];if(!v)return;busy=true;
+ const set=y=>{y?mine[key]=1:delete mine[key];v.r[kind]=Math.max(0,v.r[kind]+(y?1:-1));save("adachi-react",mine);list()};
+ const q=r.getBoundingClientRect(),w=r.closest("#top")?"#top":"#list";set(on);bump(document.querySelector(`${w} [data-r="${key}"]`));
+ if(on)pop({particleCount:20,spread:55,startVelocity:22,scalar:.7,origin:{x:(q.left+q.width/2)/innerWidth,y:q.top/innerHeight}});
+ try{await post({action:"react",id,kind,on})}catch{set(!on);toast("共感を保存できませんでした。")}busy=false};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("sum").textContent);toast("まとめをコピーしました 📋")}catch{getSelection().selectAllChildren($("sum"));$("copy").textContent="選択しました。長押しでコピーしてください"}setTimeout(()=>$("copy").textContent="まとめをコピー",2500)};
+$("who").textContent=setupOK?`運営：${CONFIG.OPERATOR}${CONFIG.DELIVER_TO?`／声の届け先：${CONFIG.DELIVER_TO}`:""}${CONFIG.CONTACT?`／連絡先：${CONFIG.CONTACT}`:""}`:`運営：${CONFIG.OPERATOR||"準備中"}`;
+$("op").textContent=CONFIG.OPERATOR;if(names.includes(qs.get("area")))$("area").value=qs.get("area");
+async function load(){if(busy)return;try{const j=await call({});if(busy)return;ready=true;note("");V=j.voices;draw()}catch{if(!ready){ready=true;draw();ready=false;note("声を読み込めませんでした。30秒ごとに自動で試します。")}}}
+form();draw();
+if(setupOK){load();setInterval(()=>{if(!document.hidden)load()},30000)}else{ready=true;draw();note("このページは準備中です。運営者名と受け取り先URLを設定すると、投稿できるようになります。")}
+}
+</script>
+</body>
+</html>

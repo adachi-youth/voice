@@ -6,11 +6,15 @@
 <title>アダチミライボイス</title>
 <meta name="description" content="物価、家賃、学費、将来のこと。足立区のリアルなひとことを集めています。">
 <meta property="og:title" content="アダチミライボイス"><meta property="og:description" content="足立区から、希望の声を集めよう。ひとことでOK。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌷%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f59e0b"><meta name="apple-mobile-web-app-title" content="アダチボイス">
+<meta property="og:image" content="https://adachi-youth.github.io/voice/icon-512.png">
 <script>
 /* ▼▼▼ 公開前にここを書きかえる ▼▼▼ */
 const CONFIG={
-  API_URL:"https://script.google.com/macros/s/AKfycbyBgXYeMB1HbQwju-7jCcf8dqIh3_RQZUHxh_MRalpnsEhFjC1V1ur0rYBkxZg9Jp8/exec",     // Apps Scriptの「ウェブアプリのURL」（https://script.google.com/macros/s/……/exec）
+  API_URL:"https://script.google.com/macros/s/AKfycbyzPvLjpVJ9BlPiOi4YOrBHhcGQ0khDw0NRuNyoNgGZBwHjATgsnwHNcZjDq58XgJc/exec",     // Apps Scriptの「ウェブアプリのURL」（https://script.google.com/macros/s/……/exec）
   OPERATOR:"足立学生部", // 運営者名
   CONTACT:""      // 連絡先（削除の依頼などを受けるメールやフォーム）
 };
@@ -74,7 +78,7 @@ header svg{display:block;width:100%;height:min(32.5vw,300px);margin-top:4px;over
 .bar{height:14px;border-radius:9px;background:var(--field);border:1px solid var(--line);overflow:hidden;margin:16px 0 6px}.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#f59e0b,#f97316,#fcd34d,#f59e0b) 0 0/200% 100%;animation:shine 3s linear infinite;transition:width 1s cubic-bezier(.2,.9,.3,1.2)}
 #note{border:2px solid #f97316;font-size:15px}
 </style>
-<section class="sum" style="margin-top:18px"><div class="st" style="margin:0"><span><b id="nAll">0</b><small>集まった声</small></span><span><b><span id="nLit">0</span><small> / 19</small></b><small>光ったエリア</small></span><span><b id="nNew">0</b><small>直近2週間</small></span></div>
+<section class="sum" style="margin-top:18px"><div class="st" style="margin:0"><span><b id="nAll">0</b><small>集まった声</small></span><span><b><span id="nLit">0</span><small> / 20</small></b><small>光ったエリア</small></span><span><b id="nNew">0</b><small>直近2週間</small></span></div>
 <div class="bar"><i id="fill"></i></div><p class="s" id="rest" style="text-align:center">読み込み中…</p></section>
 <section id="note" role="status" hidden></section>
 
@@ -94,7 +98,7 @@ form .go{margin-top:14px}#cnt{text-align:right}
 
 <style>
 #board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
-#board button{border-radius:14px;min-height:68px;padding:6px 4px;font-size:14px;line-height:1.35;background:var(--off);border-color:light-dark(#e5e0da,#40342a)}
+#board h3{grid-column:1/-1;font-size:16px;margin:10px 0 0}#board button{border-radius:14px;min-height:68px;padding:6px 4px;font-size:14px;line-height:1.35;background:var(--off);border-color:light-dark(#e5e0da,#40342a)}
 #board small{display:block;font-size:13px;color:var(--sub)}
 #board .lit{background:linear-gradient(135deg,var(--lit1),var(--lit2));border-color:#f59e0b}#board .lit small{color:var(--ink)}#board button{position:relative}#board .lit::after{content:"";position:absolute;inset:-2px;border-radius:14px;box-shadow:0 0 20px #f59e0bcc;pointer-events:none;animation:glow 2.6s ease-in-out infinite}#board em{position:absolute;z-index:1;top:-10px;right:-4px;background:#c2410c;color:#fff;font:700 13px/1 inherit;font-style:normal;padding:5px 9px;border-radius:99px;animation:plus 2.4s forwards}#board .hot{border-color:#ea580c;border-width:3px}
 #board [aria-pressed=true]{outline:3px solid #c2410c;color:var(--ink)}
@@ -117,17 +121,17 @@ article span{display:inline-block;font-size:13px;font-weight:700;border-radius:9
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <script>
 {
-const AREAS=[["北千住","千住、千住旭町、千住東、千住大川町、千住寿町、千住元町、千住柳町、日ノ出町、柳原、千住曙町、千住関屋町"],["千住大橋・千住西","千住仲町、千住河原町、千住橋戸町、千住緑町、千住宮元町、千住中居町、千住桜木、千住龍田町"],["小台・宮城","小台、宮城"],["鹿浜・新田","鹿浜、新田、加賀、皿沼、谷在家"],["江北","江北、堀之内、椿"],["本木・扇","本木東町、本木西町、本木南町、本木北町、扇、興野"],["西新井","西新井、西新井栄町、西新井本町"],["梅田・関原","梅田、関原"],["梅島・島根","梅島、島根、栗原"],["五反野・青井","足立、中央本町、弘道、青井"],["綾瀬","綾瀬、東綾瀬、西綾瀬"],["北綾瀬","谷中、加平、北加平町、辰沼"],["東和・大谷田","東和、中川、大谷田、佐野"],["六町","六町、一ツ家、平野、保塚町、西加平、南花畑"],["花畑・神明","花畑、神明、神明南、六木"],["保木間","保木間、東保木間、西保木間"],["竹の塚","竹の塚、西竹の塚、六月、東六月町"],["伊興","伊興、伊興本町、東伊興、西伊興、西伊興町"],["舎人・入谷","舎人、舎人公園、舎人町、入谷、入谷町、古千谷、古千谷本町"],["区外から通学・通勤","足立区に通っている人はこちら"],["その他","エリアを決めにくいときはこちら"]];
-const N=19,THEMES=["物価・暮らし","家賃・バイト","学費・大学生活","就活・将来","街・通学","その他"],KINDS=["わかる！","それな","応援"];
+const AREAS=[["北千住","千住、千住旭町、千住東、千住大川町、千住寿町、千住元町、千住柳町、日ノ出町、柳原、千住曙町、千住関屋町"],["綾瀬","綾瀬、東綾瀬、西綾瀬"],["北綾瀬","谷中、加平、北加平町、辰沼"],["西新井","西新井、西新井栄町、西新井本町"],["竹の塚","竹の塚、西竹の塚、六月、東六月町"],["梅島・島根","梅島、島根、栗原"],["五反野・青井","足立、中央本町、弘道、青井"],["六町","六町、一ツ家、平野、保塚町、西加平"],["江北","江北、堀之内、椿"],["舎人・入谷","舎人、舎人公園、舎人町、入谷、入谷町、古千谷、古千谷本町"],["花畑","花畑、南花畑"],["千住大橋・千住西","千住仲町、千住河原町、千住橋戸町、千住緑町、千住宮元町、千住中居町、千住桜木、千住龍田町"],["小台・宮城","小台、宮城"],["鹿浜・新田","鹿浜、新田、加賀、皿沼、谷在家"],["本木・扇","本木東町、本木西町、本木南町、本木北町、扇、興野"],["梅田・関原","梅田、関原"],["神明・六木","神明、神明南、六木"],["東和・大谷田","東和、中川、大谷田、佐野"],["保木間","保木間、東保木間、西保木間"],["伊興","伊興、伊興本町、東伊興、西伊興、西伊興町"],["区外から通学・通勤","足立区に通っている人はこちら"],["その他","エリアを決めにくいときはこちら"]],MAJOR=12;
+const N=AREAS.length-2,THEMES=["物価・暮らし","家賃・バイト","学費・大学生活","就活・将来","街・通学","その他"],KINDS=["わかる！","それな","応援"];
 const $=i=>document.getElementById(i),DAY=864e5,esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const qs=new URLSearchParams(location.search),from=(qs.get("from")||"").slice(0,30),setupOK=!!(CONFIG.API_URL&&CONFIG.OPERATOR);
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 let ready=false,V=[],mine=read("adachi-react")||{},draft=null,theme=THEMES[0],pickId=null,busy=false;
 $("tulips").innerHTML=[-1520,-760,0,760,1520].flatMap(o=>[40,95,150,210,590,650,705,760].filter(x=>x<760).map(x=>x+o)).map((x,i)=>{const y=214+i%3*9,c=["#e11d48","#fff3c4","#f97316"][i%3];return`<g class="tulip" style="animation-delay:-${i*.7}s"><path d="M${x} ${y}v40M${x} ${y+30}q-14-4-16-20M${x} ${y+30}q14-4 16-20" stroke="#2f5a1c" stroke-width="5" fill="none"/><path d="M${x-13} ${y-20}l7 8 6-12 6 12 7-8v14q-2 12-13 12t-13-12z" fill="${c}"/></g>`}).join("");
-const opts=a=>a.map(x=>`<option>${x}</option>`).join(""),names=AREAS.map(a=>a[0]);
-$("area").innerHTML=opts(names);$("fa").innerHTML='<option value="">すべてのエリア</option>'+opts(names);$("ft").innerHTML='<option value="">すべてのテーマ</option>'+opts(THEMES);
+const opts=a=>a.map(x=>`<option>${x}</option>`).join(""),names=AREAS.map(a=>a[0]),GROUPS=[["主要な地域",names.slice(0,MAJOR)],["そのほかの地域",names.slice(MAJOR)]],areaOpts=GROUPS.map(([g,a])=>`<optgroup label="${g}">${opts(a)}</optgroup>`).join("");
+$("area").innerHTML=areaOpts;$("fa").innerHTML='<option value="">すべてのエリア</option>'+areaOpts;$("ft").innerHTML='<option value="">すべてのテーマ</option>'+opts(THEMES);
 $("themes").innerHTML=THEMES.map(t=>`<button type="button" data-t="${t}">${t}</button>`).join("");
-$("board").innerHTML=names.map(n=>`<button data-a="${n}"></button>`).join("");
+$("board").innerHTML=GROUPS.map(([g,a])=>`<h3>${g}</h3>`+a.map(n=>`<button data-a="${n}"></button>`).join("")).join("");
 const still=matchMedia("(prefers-reduced-motion:reduce)");
 const CHEERS=["あなたのひとことが、誰かの一歩になる 🌱","小さな声も、ちゃんと届く ✨","足立ぜんぶに光を灯そう ☀️","川のむこうの声とも、つながろう 🌉","今日のひとことを、明日の希望に 🌈"];
 let ci=0,tt,prev=null,rolling=false;const seen=new Set(),nums={};

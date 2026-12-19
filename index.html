@@ -12,7 +12,6 @@
 const CONFIG={
   API_URL:"https://script.google.com/macros/s/AKfycbyBgXYeMB1HbQwju-7jCcf8dqIh3_RQZUHxh_MRalpnsEhFjC1V1ur0rYBkxZg9Jp8/exec",     // Apps Scriptの「ウェブアプリのURL」（https://script.google.com/macros/s/……/exec）
   OPERATOR:"足立学生部", // 運営者名
-  DELIVER_TO:"なし", // 声の届け先（届ける先が決まったら必ず書きかえる）
   CONTACT:""      // 連絡先（削除の依頼などを受けるメールやフォーム）
 };
 /* ▲▲▲ ここまで ▲▲▲ */
@@ -59,7 +58,7 @@ header svg{display:block;width:100%;height:clamp(170px,34vw,280px);margin-top:-6
 <defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffc56b"/><stop offset="1" stop-color="#4fa3b5"/></linearGradient></defs>
 <circle cx="400" cy="138" r="92" fill="#ffe9b5"/><circle cx="400" cy="138" r="62" fill="#fb8a2e"/>
 <path d="M0 140V112h40V92h34v20h30V78h44v34h36v-16h50v44zM560 140v-30h38V84h40v26h30V70h36v40h30V94h66v46z" fill="#e9a65a"/>
-<rect y="138" width="800" height="80" fill="url(#w)"/>
+<rect y="138" width="800" height="110" fill="url(#w)"/>
 <path d="M352 152h96M336 166h128M360 180h80" stroke="#fff0c9" stroke-width="5" stroke-linecap="round"/>
 <g class="train"><path d="M0 108h74v25H0zM78 108h74v25H78zM156 108h62q12 4 12 25h-74z" fill="#fff"/><path d="M0 125h74v4H0zM78 125h74v4H78zM156 125h73v4h-73z" fill="#e11d48"/><path d="M8 113h14v8H8zM29 113h14v8H29zM50 113h14v8H50zM86 113h14v8H86zM107 113h14v8h-14zM128 113h14v8h-14zM164 113h14v8h-14zM185 113h14v8h-14z" fill="#3b82a0"/></g><g fill="none" stroke="#a63a12" stroke-width="7"><path d="M-10 136H810"/><path d="M20 134Q130 40 240 134M240 134Q400 16 560 134M560 134Q670 40 780 134"/></g>
 <path d="M75 94v40M130 87v47M185 94v40M300 98v36M350 80v54M400 75v59M450 80v54M500 98v36M615 94v40M670 87v47M725 94v40" stroke="#a63a12" stroke-width="3"/>
@@ -82,8 +81,7 @@ header svg{display:block;width:100%;height:clamp(170px,34vw,280px);margin-top:-6
 form label,form .l{display:block;font-weight:700;margin:16px 0 6px}.chips{display:flex;flex-wrap:wrap;gap:8px}
 form .go{margin-top:14px}#cnt{text-align:right}
 </style>
-<section><h2>📣 声を届ける</h2><p class="s">ひとことでOK。ニックネームは空欄なら「匿名」になります。<br>個人への誹謗中傷や揶揄、本名・住所・電話番号などの個人情報は書かないでください。<br><b>届いた声は、運営者が確認してからページに載ります。</b></p>
-<p class="s" id="who" style="margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--field);overflow-wrap:anywhere"></p>
+<section><h2>📣 声を届ける</h2><p class="s">ひとことでOK<br>※ニックネームは空欄なら「匿名」になります<br>※個人への誹謗中傷や揶揄を含む内容は投稿できません</p>
 <form id="f"><label for="area">エリア</label><select id="area"></select><p class="s" id="towns" style="margin-top:6px"></p>
 <span class="l" id="tl">ワンテーマ</span><div class="chips" id="themes" role="group" aria-labelledby="tl"></div>
 <label for="nick">ニックネーム（任意）</label><input id="nick" maxlength="20" placeholder="匿名" autocomplete="off">
@@ -179,8 +177,7 @@ $("voices").onclick=async e=>{const r=e.target.closest("[data-r]");if(!r||busy)r
  if(on)pop({particleCount:20,spread:55,startVelocity:22,scalar:.7,origin:{x:(q.left+q.width/2)/innerWidth,y:q.top/innerHeight}});
  try{await post({action:"react",id,kind,on})}catch{set(!on);toast("共感を保存できませんでした。")}busy=false};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("sum").textContent);toast("まとめをコピーしました 📋")}catch{getSelection().selectAllChildren($("sum"));$("copy").textContent="選択しました。長押しでコピーしてください"}setTimeout(()=>$("copy").textContent="まとめをコピー",2500)};
-$("who").textContent=setupOK?`運営：${CONFIG.OPERATOR}${CONFIG.DELIVER_TO?`／声の届け先：${CONFIG.DELIVER_TO}`:""}${CONFIG.CONTACT?`／連絡先：${CONFIG.CONTACT}`:""}`:`運営：${CONFIG.OPERATOR||"準備中"}`;
-$("op").textContent=CONFIG.OPERATOR;if(names.includes(qs.get("area")))$("area").value=qs.get("area");
+$("op").textContent=CONFIG.OPERATOR+(CONFIG.CONTACT?`（連絡先：${CONFIG.CONTACT}）`:"");if(names.includes(qs.get("area")))$("area").value=qs.get("area");
 async function load(){if(busy)return;try{const j=await call({});if(busy)return;ready=true;note("");V=j.voices;draw()}catch{if(!ready){ready=true;draw();ready=false;note("声を読み込めませんでした。30秒ごとに自動で試します。")}}}
 form();draw();
 if(setupOK){load();setInterval(()=>{if(!document.hidden)load()},30000)}else{ready=true;draw();note("このページは準備中です。運営者名と受け取り先URLを設定すると、投稿できるようになります。")}
